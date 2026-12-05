@@ -1,0 +1,6 @@
+interface:
+  display_name: "DoIt"
+  short_description: "继续当前已授权但尚未完成的工作"
+  default_prompt: "使用 $doit，继续当前任务。"
+policy:
+  allow_implicit_invocation: false

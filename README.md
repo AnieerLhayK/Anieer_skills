@@ -20,6 +20,7 @@ A generated collection of Codex skills. Portability and host requirements vary b
 - [`skill-migrator`](skills/engineering/skill-migrator/SKILL.md) — portability: `workspace-bound`; requires: `python, PyYAML, git, workspace-cli, optional-workspace-manifest`
 - [`speaking-like-a-man`](skills/content/speaking-like-a-man/SKILL.md) — portability: `portable`; requires: ``
 - [`windows-ai-storage-governor`](skills/governance/windows-ai-storage-governor/SKILL.md) — portability: `host-adapted`; requires: `windows-powershell, host-write-authorization`
+- [`doit`](skills/productivity/doit/SKILL.md) — portability: `portable`; requires: ``
 
 Each directory is a skill source package. Read its `SKILL.md`; do not edit generated copies when a managed source is available.
 

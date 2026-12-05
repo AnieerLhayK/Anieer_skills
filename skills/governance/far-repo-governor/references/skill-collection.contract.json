@@ -2,7 +2,13 @@
   "schema_version": "1.0",
   "skills": {
     "content/privacy-ruler": [
-      "SKILL.md", "agents/openai.yaml", "requirements.txt", "references/*.md", "scripts/*.py", "tests/*.py", "tests/requirements.txt"
+      "SKILL.md",
+      "agents/openai.yaml",
+      "requirements.txt",
+      "references/*.md",
+      "scripts/*.py",
+      "tests/*.py",
+      "tests/requirements.txt"
     ],
     "engineering/agengrator": [
       "SKILL.md",
@@ -104,6 +110,10 @@
       "references/*.md",
       "scripts/*.ps1",
       "tests/*.py"
+    ],
+    "productivity/doit": [
+      "SKILL.md",
+      "agents/openai.yaml"
     ]
   }
 }
