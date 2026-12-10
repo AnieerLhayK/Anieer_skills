@@ -188,6 +188,9 @@ def markdown_two_stage_report(report: dict[str, Any]) -> str:
         "- Inventory was not run; only explicitly requested roots were scanned."
         if inventory["mode"] == "not_run" else
         "- Inventory totals are observed lower bounds, not complete directory sizes.",
+        *([f"- Inventory: `{report['stage_summaries']['inventory']['total_files_scanned']}` files, `{report['stage_summaries']['inventory']['total_dirs_scanned']}` directories; errors `{report['stage_summaries']['inventory']['total_errors']}`.",
+           f"- Deep scan: `{report['stage_summaries']['deep_scan']['total_files_scanned']}` files, `{report['stage_summaries']['deep_scan']['total_dirs_scanned']}` directories; errors `{report['stage_summaries']['deep_scan']['total_errors']}`.",
+           "- Stage observations can overlap and must not be added as disk usage."] if 'stage_summaries' in report else []),
         "",
         "## Inventory",
         "",

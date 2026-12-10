@@ -130,6 +130,17 @@ def validate_report(report: dict[str, Any]) -> None:
         raise ValueError("allocated_size_bytes must be null or a non-negative integer")
     if not isinstance(summary.get("allocated_size_complete"), bool):
         raise ValueError("allocated_size_complete must be a boolean")
+    if "stage_summaries" in report:
+        stage_summaries = report["stage_summaries"]
+        if not isinstance(stage_summaries, dict):
+            raise ValueError("stage_summaries must be an object")
+        for stage in ("inventory", "deep_scan"):
+            values = stage_summaries.get(stage)
+            if not isinstance(values, dict):
+                raise ValueError(f"stage_summaries.{stage} must be an object")
+            for key in ("total_files_scanned", "total_dirs_scanned", "total_errors"):
+                if type(values.get(key)) is not int or values[key] < 0:
+                    raise ValueError(f"stage_summaries.{stage}.{key} must be a non-negative integer")
     for item in report["errors"]:
         if not isinstance(item, dict) or item.get("category") not in ERROR_CATEGORY_FIELDS:
             raise ValueError("error entries must contain a supported category")

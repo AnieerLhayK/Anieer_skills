@@ -40,6 +40,10 @@ reason. `hard_protected` paths and links are never traversed; `review_only`
 paths can be included in the bounded inventory but are never automatically
 promoted.
 
+Automatic reports may include `stage_summaries.inventory` and
+`stage_summaries.deep_scan`; the legacy `summary` is deep-scan only. Stage
+observations can overlap and their sizes must not be added as disk usage.
+
 ## Explicit Manual Deep Scans
 
 Tool 2.1 retains schema 2.0 with optional `run_mode` (`automatic` or

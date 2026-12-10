@@ -916,6 +916,7 @@ def run_two_stage_scan(
     snapshot_name_hash = bool(snapshot.get("include_direct_child_name_hash", True))
     inventory_rows: list[dict[str, Any]] = []
     inventory_coverages: list[RootCoverage] = []
+    inventory_states: list[ScanState] = []
     selected: list[dict[str, Any]] = []
     for drive in drives:
         root = expand_path(str(drive["root"]))
@@ -971,6 +972,7 @@ def run_two_stage_scan(
             direct_root_rollup=root_files,
         )
         inventory_coverages.append(coverage)
+        inventory_states.append(state)
         inventory_rows.append(
             {
                 "drive": str(drive["label"]).upper(),
@@ -1097,6 +1099,10 @@ def run_two_stage_scan(
             "message": "Inventory paths use drive labels; deep-scan paths are relative to numbered promoted roots.",
         },
         "summary": state_summary(deep_state),
+        "stage_summaries": {
+            "inventory": state_summary(merge_states(inventory_states)),
+            "deep_scan": state_summary(deep_state),
+        },
         "coverage": {
             "status": overall_coverage_status(combined_coverage),
             "planned_roots": len(combined_coverage),

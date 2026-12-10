@@ -221,6 +221,8 @@ class DiskScanTests(unittest.TestCase):
             report = run_scan(config_path, root / "reports")
             self.assertEqual(report["schema_version"], REPORT_SCHEMA_VERSION)
             self.assertEqual(report["stages"]["inventory"]["mode"], "bounded_lower_bound")
+            self.assertEqual(report["stage_summaries"]["inventory"]["total_files_scanned"], 3)
+            self.assertEqual(report["stage_summaries"]["deep_scan"], report["summary"])
             self.assertEqual(report["coverage"]["roots"][0]["planned_root"], "<inventory_C>")
             aggregates = report["stages"]["inventory"]["directory_aggregates"]
             data_row = next(row for row in aggregates if row["path"].endswith("data"))
@@ -234,12 +236,17 @@ class DiskScanTests(unittest.TestCase):
             self.assertEqual(system_row["policy"], "hard_protected")
             self.assertNotIn(str(root), json.dumps(report))
             self.assertEqual(parse_report_json(json.dumps(report)), report)
+            malformed = dict(report, stage_summaries={"inventory": {}, "deep_scan": {}})
+            with self.assertRaisesRegex(ValueError, "stage_summaries"):
+                parse_report_json(json.dumps(malformed))
             one_byte_gib = 1 / (1024 * MIB)
             for drive in config["two_stage_plan"]["drives"]:
                 drive["deep_threshold_gib"] = one_byte_gib
             config_path.write_text(json.dumps(config), encoding="utf-8")
             strict_report = run_scan(config_path, root / "reports")
             self.assertEqual(strict_report["stages"]["deep_scan"]["targets"], [])
+            self.assertEqual(strict_report["stage_summaries"]["inventory"]["total_files_scanned"], 3)
+            self.assertEqual(strict_report["stage_summaries"]["deep_scan"]["total_files_scanned"], 0)
             config["report_path_mode"] = "absolute"
             config_path.write_text(json.dumps(config), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "requires report_path_mode 'relative'"):

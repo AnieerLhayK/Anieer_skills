@@ -3,6 +3,17 @@
   "$id": "disk-scan-reporter-report-2.0.0",
   "title": "Disk Scan Reporter Report",
   "type": "object",
+  "$defs": {
+    "stage_summary": {
+      "type": "object",
+      "required": ["total_files_scanned", "total_dirs_scanned", "total_errors"],
+      "properties": {
+        "total_files_scanned": {"type": "integer", "minimum": 0},
+        "total_dirs_scanned": {"type": "integer", "minimum": 0},
+        "total_errors": {"type": "integer", "minimum": 0}
+      }
+    }
+  },
   "required": [
     "schema_version",
     "tool_version",
@@ -22,6 +33,14 @@
     "stages"
   ],
   "properties": {
+    "stage_summaries": {
+      "type": "object",
+      "required": ["inventory", "deep_scan"],
+      "properties": {
+        "inventory": {"$ref": "#/$defs/stage_summary"},
+        "deep_scan": {"$ref": "#/$defs/stage_summary"}
+      }
+    },
     "run_mode": {"enum": ["automatic", "manual_deep"]},
     "request": {
       "type": "object",
