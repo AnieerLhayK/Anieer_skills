@@ -17,7 +17,7 @@ import yaml
 
 SCHEMA = "1.0"
 RECEIPT = Path(".workspace/skill-adaptator/manifest.json")
-WORKSPACE = Path(__file__).resolve().parents[4]
+WORKSPACE = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(WORKSPACE))
 from scripts.workspace.manifest_loader import load_manifest
 TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".json", ".txt", ".py", ".ps1", ".sh", ".toml"}

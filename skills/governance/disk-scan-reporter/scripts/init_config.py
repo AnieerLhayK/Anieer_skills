@@ -20,7 +20,7 @@ except ModuleNotFoundError:
 
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
-WORKSPACE_ROOT = Path(__file__).resolve().parents[4]
+WORKSPACE_ROOT = Path(__file__).resolve().parents[5]
 SCAN_TEMPLATE = SKILL_ROOT / "config" / "scan_config.example.json"
 POLICY_TEMPLATE = DEFAULT_POLICY_PATH
 SOURCE_SCAN_CONFIG = SKILL_ROOT / "config" / "scan_config.json"

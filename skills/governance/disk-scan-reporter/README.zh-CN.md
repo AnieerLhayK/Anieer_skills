@@ -1,5 +1,7 @@
 # Disk Scan Reporter（磁盘扫描报告器）
 
+自动盘点与手动深扫共用运行锁和扫描前审计。省略 `--session` 时自动生成运行 UUID。
+
 `disk-scan-reporter` 检查 Windows 磁盘用量，支持明确指定目录的只读深扫，并可在原 chat 中执行用户明确批准的精确清理批次。扫描器读取文件系统元数据，输出 Markdown 和 JSON 报告。
 
 扫描器不修改被扫描文件、不提权、不更改系统设置，也不创建缺失目标。每次运行都通过 Workspace runtime 创建 TASK 和短期报告 lease。runtime 还会永久删除超过 30 天的指定格式报告；详见 [cleanup.md](references/cleanup.md)。用户批准的其他清理仍由独立适配器执行。
@@ -113,7 +115,7 @@ python scripts/audit_guard.py
 
 ## 工作区集成
 
-源代码包位于 `skills/governance/disk-scan-reporter`。分类注册表记录默认审计权限、明确批准后的清理权限、执行模式、必需文件和 Codex 暴露；平台目录不是独立副本，不得直接编辑。
+源代码包位于 `skills/internal/governance/disk-scan-reporter`。分类注册表记录默认审计权限、明确批准后的清理权限、执行模式、必需文件和 Codex 暴露；平台目录不是独立副本，不得直接编辑。
 
 ## 每周扫描与后续处理
 

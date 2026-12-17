@@ -1,7 +1,9 @@
 # Scripts
 
+Automatic and manual scans share a lock and a pre-scan audit. Omitting `--session` generates a run UUID.
+
 `disk_scan_report_runtime` is the supported Workspace entry point. Run it from
-the Workspace root with the current session ID; it creates a dedicated TASK and
+the Workspace root with an optional session ID; it creates a dedicated TASK and
 report-root lease, invokes `disk_scan.py`, applies 30-day report retention, and
 records the receipt. The scanner CLI accepts `--record-id` and `--lease` only
 when called through that governed runtime.

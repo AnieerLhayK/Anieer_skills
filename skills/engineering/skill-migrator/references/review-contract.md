@@ -12,7 +12,7 @@ Show one row per discovered candidate with:
 - overlap with registered skills or platform-provided capabilities;
 - resources, dependencies, state paths, and external-service assumptions;
 - privacy or sensitive-material risk;
-- proposed `external-skills/<category>/<skill-id>` destination;
+- proposed `skills/external/<category>/<skill-id>` destination;
 - proposed role, authority, execution modes, invocation policy, and platforms;
 - adaptation delta, validation approach, and recommendation.
 

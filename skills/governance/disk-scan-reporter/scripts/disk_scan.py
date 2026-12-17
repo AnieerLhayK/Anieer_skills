@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
-WORKSPACE_ROOT = SKILL_ROOT.parents[2]
+WORKSPACE_ROOT = SKILL_ROOT.parents[3]
 if str(WORKSPACE_ROOT) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_ROOT))
 

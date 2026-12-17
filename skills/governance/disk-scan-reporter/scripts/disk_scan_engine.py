@@ -55,7 +55,7 @@ except ModuleNotFoundError:
 
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
-WORKSPACE_ROOT = Path(__file__).resolve().parents[4]
+WORKSPACE_ROOT = Path(__file__).resolve().parents[5]
 TEMP_EXTENSIONS = {".tmp", ".temp"}
 ARCHIVE_EXTENSIONS = {".zip", ".7z", ".rar", ".tar", ".gz"}
 CACHE_NAMES = {".cache", "cache"}

@@ -1,5 +1,7 @@
 # Disk Scan Reporter
 
+Automatic and manual scans share a lock and a pre-scan audit. Omitting `--session` generates a run UUID.
+
 `disk-scan-reporter` inspects Windows disk usage, deep-scans explicitly named
 directories, and continues with exact user-approved cleanup in the same chat.
 Its scanner reads filesystem metadata and writes Markdown and JSON reports.
@@ -164,7 +166,7 @@ ownership, recoverability, active use, or business value from file metadata.
 ## Workspace Integration
 
 The source package lives at the manifest-relative path
-`skills/governance/disk-scan-reporter`. The workspace catalog registers its role,
+`skills/internal/governance/disk-scan-reporter`. The workspace catalog registers its role,
 default audit authority, explicitly approved cleanup authority, execution modes, required files, and
 Codex exposure. The manifest projection points the Codex loading surface back
 to this single source directory; platform directories are not independent

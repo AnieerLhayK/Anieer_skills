@@ -866,7 +866,7 @@ def require_apply_authorization(
     if not record_id:
         raise RetirementError("active_task_record_required")
     env = {**os.environ, "PYTHONUTF8": "1"}
-    workspace_root = Path(__file__).resolve().parents[4]
+    workspace_root = Path(__file__).resolve().parents[5]
     try:
         subprocess.run(
             [

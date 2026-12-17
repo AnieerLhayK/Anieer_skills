@@ -1,6 +1,8 @@
 # 脚本
 
-`disk_scan_report_runtime` 是 Workspace 支持的入口。从 Workspace 根目录传入当前 session ID；它会创建独立 TASK 和限定到报告目录的 lease，调用 `disk_scan.py`，执行 30 天报告保留规则，并记录回执。扫描器 CLI 的 `--record-id` 和 `--lease` 由该受管 runtime 提供。
+自动盘点与手动深扫共用运行锁和扫描前审计。省略 `--session` 时自动生成运行 UUID。
+
+`disk_scan_report_runtime` 是 Workspace 支持的入口。从 Workspace 根目录可传入当前 session ID；它会创建独立 TASK 和限定到报告目录的 lease，调用 `disk_scan.py`，执行 30 天报告保留规则，并记录回执。扫描器 CLI 的 `--record-id` 和 `--lease` 由该受管 runtime 提供。
 
 `disk_scan.py` 执行有边界的只读元数据扫描，并生成 Markdown 和带 schema 版本的 JSON 报告，包含分类错误、每个根目录的覆盖率、逻辑大小和分配大小，以及硬链接感知的字节总数。
 

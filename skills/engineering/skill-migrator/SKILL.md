@@ -11,7 +11,7 @@ metadata:
 # Skill Migrator
 
 Move an external skill through a review gate into the Workspace adaptation
-layer. The external checkout is evidence; `external-skills/` is the editable
+layer. The external checkout is evidence; `skills/external/` is the editable
 source; platform projections are installed views.
 
 ## Run
