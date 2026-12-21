@@ -34,7 +34,7 @@ Treat source roots as read-only. Use an output root authorized by the host; neve
 ## Workflow
 
 1. Run `preview` with an explicit source root, package name, output root, and optional includes. It is read-only and reports hashes, size, risks, exclusions, and exact approved exceptions. Default-exclude credentials, keys, personal data, raw-sensitive material, and absolute local paths.
-2. Prepare complete staged content for `README.md`, the three `narrative/` files, and the three `review/` files. Placeholders and `TODO` content are not complete.
+2. Prepare complete staged content for `README.md`, the three `narrative/` files, and the three `review/` files. Placeholders and `TODO` content are not complete. For external-sharing packages on Codex, run `privacy-ruler` between `preview` and `plan` on a separate copy of the explicitly selected, whitelisted materials (default `medium`, forced `high` for public disclosure; keep existing sensitive-file exclusions intact, keep private mappings out of the package, and stop on `partial`/`blocked`/`failed`), then compute `plan` and `plan_sha256` against the processed copy. On non-Codex platforms, disclose explicitly that `privacy-ruler` was not run.
 3. Run `plan` with the same material boundary plus `--content-root` and `--output-plan`. The plan records every selected material/content hash and a canonical `plan_sha256`.
 4. Present the plan hash and risk exceptions for approval. Run `build --plan <path> --approve-plan-sha256 <hash>`. Build rechecks the plan, all inputs, and risk decisions before atomically publishing a new package.
 5. Run `verify --package-root <path>`. Stop on missing, changed, duplicate, or unexpected files.

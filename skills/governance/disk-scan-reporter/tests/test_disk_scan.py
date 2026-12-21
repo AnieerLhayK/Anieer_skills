@@ -68,9 +68,11 @@ class DiskScanTests(unittest.TestCase):
                 json.dumps({"runtime_roots": {"workspace_governance": str(data_root)}}),
                 encoding="utf-8",
             )
-            self.assertEqual(default_output_root(manifest), data_root / "disk-scan-reporter" / "reports")
-            self.assertEqual(default_config_path(manifest), data_root / "disk-scan-reporter" / "config" / "scan_config.json")
-            self.assertEqual(default_audit_policy_path(manifest), data_root / "disk-scan-reporter" / "config" / "audit_policy.json")
+            # Windows TEMP may use an 8.3 alias for the runner profile.
+            expected = data_root.resolve() / "disk-scan-reporter"
+            self.assertEqual(default_output_root(manifest), expected / "reports")
+            self.assertEqual(default_config_path(manifest), expected / "config" / "scan_config.json")
+            self.assertEqual(default_audit_policy_path(manifest), expected / "config" / "audit_policy.json")
 
     def test_default_runtime_paths_fail_when_manifest_root_is_missing(self) -> None:
         with tempfile.TemporaryDirectory() as temp:

@@ -100,7 +100,7 @@ class InitConfigTests(unittest.TestCase):
             policy_path = root / "audit_policy.json"
             policy_path.write_bytes(init_config.POLICY_TEMPLATE.read_bytes())
             path, _ = audit_policy_for_config(config_path, {"audit_policy": policy_path.name})
-            self.assertEqual(path, policy_path.resolve())
+            self.assertEqual(path.resolve(strict=True), policy_path.resolve(strict=True))
 
             policy = json.loads(policy_path.read_text(encoding="utf-8"))
             policy["allowed_write_roots"] = ["reports"]
