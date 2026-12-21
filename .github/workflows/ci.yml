@@ -1,0 +1,71 @@
+name: Skill checks
+run-name: ${{ github.event_name == 'schedule' && 'Weekly dependency compatibility' || 'Public skill verification' }}
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 4 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTEST_ADDOPTS: -p no:cacheprovider
+
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      windows: ${{ steps.scope.outputs.windows }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -n "$BASE" ]] && git diff --quiet "$BASE" HEAD -- .github skills/governance/disk-scan-reporter skills/governance/windows-ai-storage-governor; then
+            echo 'windows=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'windows=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install DOCX renderer for privacy-ruler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-writer
+          soffice --version
+      - if: github.event_name != 'schedule'
+        run: python -m pip install -r .github/requirements.txt pypandoc_binary==1.15
+      - if: github.event_name == 'schedule'
+        run: python -m pip install --upgrade PyYAML pytest python-docx Pillow PyMuPDF pypandoc_binary
+      - run: |
+          export PANDOC_PATH="$(python -c 'import pypandoc, pathlib; print(pathlib.Path(pypandoc.__file__).parent / "files/pandoc")')"
+          "$PANDOC_PATH" --version
+          python .github/check.py
+
+  windows:
+    needs: portable
+    if: always() && !cancelled() && needs.portable.outputs.windows != 'false'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: github.event_name != 'schedule'
+        run: python -m pip install -r .github/requirements.txt
+      - if: github.event_name == 'schedule'
+        run: python -m pip install --upgrade PyYAML pytest python-docx Pillow PyMuPDF
+      - run: python .github/check.py
