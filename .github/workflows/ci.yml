@@ -1,9 +1,14 @@
 name: Skill checks
-run-name: ${{ github.event_name == 'schedule' && 'Weekly dependency compatibility' || 'Public skill verification' }}
+run-name: ${{ (github.event_name == 'schedule' || inputs.latest) && 'Latest dependency compatibility' || 'Public skill verification' }}
 on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      latest:
+        description: Test latest dependencies on Ubuntu and Windows
+        type: boolean
+        default: false
   schedule:
     - cron: '21 4 * * 1'
 
@@ -11,6 +16,7 @@ permissions:
   contents: read
 
 env:
+  LATEST: ${{ github.event_name == 'schedule' || inputs.latest }}
   PYTHONUTF8: '1'
   PYTHONDONTWRITEBYTECODE: '1'
   PYTEST_ADDOPTS: -p no:cacheprovider
@@ -43,9 +49,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libreoffice-writer
           soffice --version
-      - if: github.event_name != 'schedule'
+      - if: env.LATEST != 'true'
         run: python -m pip install -r .github/requirements.txt pypandoc_binary==1.15
-      - if: github.event_name == 'schedule'
+      - if: env.LATEST == 'true'
         run: python -m pip install --upgrade PyYAML pytest python-docx Pillow PyMuPDF pypandoc_binary
       - run: |
           export PANDOC_PATH="$(python -c 'import pypandoc, pathlib; print(pathlib.Path(pypandoc.__file__).parent / "files/pandoc")')"
@@ -64,8 +70,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - if: github.event_name != 'schedule'
+      - if: env.LATEST != 'true'
         run: python -m pip install -r .github/requirements.txt
-      - if: github.event_name == 'schedule'
+      - if: env.LATEST == 'true'
         run: python -m pip install --upgrade PyYAML pytest python-docx Pillow PyMuPDF
       - run: python .github/check.py
