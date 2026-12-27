@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "source_revision": "f20cbcca75facaac6a4be7d2ab7a887689c96eb1",
+  "source_revision": "aff47ebb8f0e5563c3c5477752351030659c9b33",
   "publisher": "scripts/publishing/sync_skill_collection_repo.py",
   "generator": "scripts/publishing/publish_skill_collection.py"
 }
