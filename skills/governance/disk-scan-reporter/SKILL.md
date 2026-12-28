@@ -28,6 +28,8 @@ For a follow-up such as “scan the three largest directories” referring to an
 
 ## Receipt
 
+Report `scan_status` and `retention.status` separately. For `successful_with_warnings`, deliver the scan summary and links, include the retention error and any deleted paths, and stop without retrying cleanup. Report retention uses a file-only unlink after authorization and fingerprint checks. The PowerShell helper handles manually approved cleanup.
+
 State mode, scope, report paths, audit result, fingerprint, effective budgets, selection reasons, coverage and stop condition. Use `COMPLETE_WITHIN_CONFIG`, the reported partial state, or failure exactly as reported. Give useful conclusions within that coverage and actionable candidates; a candidate becomes executable only through the approved cleanup branch.
 
 ## Validate

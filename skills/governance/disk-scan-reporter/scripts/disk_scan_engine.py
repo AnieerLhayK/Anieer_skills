@@ -1424,6 +1424,15 @@ def main() -> int:
         return 1
     for path in written:
         print(path)
+    try:
+        run_retention(args)
+    except (OSError, UnicodeError) as exc:
+        print(json.dumps({"status": "failed", "report_root": str(output),
+                          "deleted": [], "error": str(exc)}))
+    return exit_code
+
+
+def run_retention(args: argparse.Namespace) -> None:
     retention = subprocess.run(
         [
             sys.executable,
@@ -1441,12 +1450,10 @@ def main() -> int:
         text=True,
         check=False,
     )
-    if retention.stdout:
+    if retention.stdout.strip():
         print(retention.stdout.strip())
     if retention.returncode:
-        print(f"ERROR: report retention failed: {retention.stderr.strip()}")
-        exit_code = 1
-    return exit_code
+        print(f"WARNING: report retention failed: {retention.stderr.strip()}", file=sys.stderr)
 
 
 # Responsibility-owned implementations are bound after the legacy definitions
