@@ -27,7 +27,7 @@ RESIDUAL_PATH = re.compile(
     r"(?:\bworkspace_manifest\.ya?ml\b|\bworkspace-registry\b)",
     re.I,
 )
-HOST_PATH = re.compile(r"(?:\bd:/ai/workspace(?:/|$)|\bproject_context(?:/|\\))", re.I)
+HOST_PATH = re.compile(r"(?:\b[a-z]:/(?:[^/\s]+/)*workspace(?:/|$)|\bproject_context(?:/|\\))", re.I)
 WORKSPACE_VERB = (
     r"agent|records|task|plans|skill|workflow|validate|merge|knowledge|bootstrap|"
     r"preflight|changes|health|summary|sessions|reports|explain|launcher|claude|prompt|failure"
@@ -202,7 +202,7 @@ def _workspace_dependency(requirement: str) -> bool:
         re.search(r"(?:^|[^a-z0-9])workspace(?:$|[^a-z0-9])", normalized)
         or "project_context" in normalized
         or "workspace_manifest" in normalized
-        or "d:/ai/" in normalized
+        or re.search(r"\b[a-z]:[\\/]", normalized) is not None
     )
 
 

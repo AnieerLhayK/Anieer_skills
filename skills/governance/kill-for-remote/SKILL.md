@@ -19,7 +19,7 @@ repository and removes a local checkout only after a separate confirmation.
 
 The registry at `PROJECT_CONTEXT/references/remote_only_repositories.yaml` is
 the authoritative remote-only record. `project_roots.json` remains a
-machine-local launcher map, and `external_projects.yaml` remains a registry of
+machine-local launcher map, and `external_projects/projects/` remains a registry of
 active local projects.
 
 Start in audit mode. Enter apply mode only after all of the following are

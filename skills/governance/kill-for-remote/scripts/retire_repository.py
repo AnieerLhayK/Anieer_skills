@@ -465,7 +465,24 @@ def cleanup_launcher(path: Path | None, target: Path) -> list[str]:
     return removed
 
 
-def cleanup_external_projects(path: Path, target: Path) -> str | None:
+def cleanup_external_projects(path: Path, target: Path, task_id: str | None = None) -> str | None:
+    if path.is_dir():
+        root = Path(__file__).resolve().parents[5]
+        if path.resolve() != root / "PROJECT_CONTEXT/references/external_projects":
+            raise RetirementError("external_project_registry_invalid")
+        sys.path.insert(0, str(root))
+        try:
+            from scripts.workspace.external_projects import registry
+            with registry.writer():
+                key = registry.catalog()[1].get(target.resolve())
+                if key:
+                    registry.change(key, "retire", task_id or "repository-retirement")
+                return key
+        except Exception as error:
+            raise RetirementError("external_project_registry_unreadable") from error
+        finally:
+            sys.path.pop(0)
+
     if not path.exists():
         return None
     try:
@@ -783,6 +800,7 @@ def apply_retirement(
     resource_plan: dict[str, Any] | None = None,
     confirm_resource_plan_digest: str | None = None,
     retirement_mode: str = "remote-only",
+    task_id: str | None = None,
 ) -> dict[str, Any]:
     current = audit(registry_path, repository_id)
     if current.get("status") != "ready":
@@ -831,7 +849,7 @@ def apply_retirement(
         if retirement_mode == "local-directory":
             recreate_local_directory(target, stage, local_receipt)
         removed_launchers = cleanup_launcher(launcher_registry, target)
-        migrated_external = cleanup_external_projects(external_projects, target)
+        migrated_external = cleanup_external_projects(external_projects, target, task_id)
     except RetirementError as error:
         registry = read_json(registry_path)
         record = repository_record(registry, repository_id)
@@ -927,13 +945,13 @@ def main(argv: list[str] | None = None) -> int:
                 arguments.registry,
                 Path(authorized_audit["canonical_path"]),
             )
-            external = arguments.external_projects or arguments.registry.parents[1] / "external_projects.yaml"
+            external = arguments.external_projects or Path(__file__).resolve().parents[5] / "PROJECT_CONTEXT/references/external_projects"
             plan = read_resource_plan(arguments.resource_plan) if arguments.resource_plan else None
             result = apply_retirement(
                 arguments.registry, arguments.repository_id, arguments.confirm_id, arguments.confirm_path,
                 arguments.fingerprint, arguments.launcher_registry, external, resource_plan=plan,
                 confirm_resource_plan_digest=arguments.confirm_resource_plan_sha256,
-                retirement_mode=arguments.retirement_mode,
+                retirement_mode=arguments.retirement_mode, task_id=arguments.record_id,
             )
     except RetirementError as error:
         result = {"status": "blocked", "reasons": [error.code], **error.details}
